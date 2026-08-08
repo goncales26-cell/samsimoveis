@@ -642,6 +642,7 @@
             <ul class="nav-menu">
                 <li><a href="#inicio">Início</a></li>
                 <li><a href="#oportunidades">Oportunidades</a></li>
+                <li><a href="#indique-ganhe">Indique e Ganhe</a></li>
                 <li><a href="#parceiros">Parceiros</a></li>
                 <li><a href="#agenda">Agenda CRAS</a></li>
                 <li><a href="#transporte">Ônibus</a></li>
@@ -662,16 +663,6 @@
         <section id="oportunidades" style="margin-bottom: 60px;">
             <h3 class="section-title">Oportunidades de Investimento</h3>
 
-            <div class="banner-video-destaque" onclick="abrirModalVideoOportunidade()">
-                <div class="banner-video-thumb"><i class="bi bi-play-fill"></i></div>
-                <div class="banner-video-texto">
-                    <span class="banner-video-selo">Oportunidade Exclusiva</span>
-                    <h4>Assista ao vídeo deste imóvel</h4>
-                    <p>Um investimento imperdível no Jardim Santa Rita. Clique e confira em vídeo.</p>
-                </div>
-                <button class="banner-video-btn" type="button">▶ Assistir Agora</button>
-            </div>
-
             <div class="filtros-transacao">
                 <button class="btn-transacao active" data-transacao="todos">Todos</button>
                 <button class="btn-transacao" data-transacao="venda">Venda</button>
@@ -690,6 +681,18 @@
                     <div class="skeleton-card"><div class="skeleton-video"></div><div class="skeleton-body"><div class="skeleton-line title"></div><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line price"></div><div class="skeleton-line btn"></div></div></div>
                     <div class="skeleton-card"><div class="skeleton-video"></div><div class="skeleton-body"><div class="skeleton-line title"></div><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line price"></div><div class="skeleton-line btn"></div></div></div>
                 </div>
+            </div>
+        </section>
+
+        <section id="indique-ganhe" style="margin-bottom: 60px;">
+            <div class="banner-video-destaque" onclick="abrirModalVideoOportunidade()">
+                <div class="banner-video-thumb"><i class="bi bi-gift-fill"></i></div>
+                <div class="banner-video-texto">
+                    <span class="banner-video-selo">Indique e Ganhe</span>
+                    <h4>Indique um cliente e ganhe até R$ 5.000,00</h4>
+                    <p>Conheça o programa de indicação da SAMS Imóveis e receba seu prêmio no PIX. Assista ao vídeo e entenda como participar.</p>
+                </div>
+                <button class="banner-video-btn" type="button">▶ Assistir Agora</button>
             </div>
         </section>
 
@@ -1317,10 +1320,10 @@
             carregarMural();
         };
     </script>
-    <!-- MODAL DE VÍDEO - OPORTUNIDADE DE INVESTIMENTO -->
+    <!-- MODAL DE VÍDEO - PROGRAMA DE INDICAÇÃO -->
     <div class="modal-video-overlay" id="modalVideoOportunidade">
         <div class="modal-video-caixa">
-            <span class="modal-video-selo-topo">Oportunidade Exclusiva</span>
+            <span class="modal-video-selo-topo">Indique e Ganhe</span>
             <button class="modal-video-fechar" type="button" onclick="fecharModalVideoOportunidade()" aria-label="Fechar">&times;</button>
             <div class="modal-video-player-wrap">
                 <video id="videoOportunidade" playsinline controls preload="none" poster="">
@@ -1329,10 +1332,10 @@
                 </video>
             </div>
             <div class="modal-video-rodape">
-                <h4>Gostou deste imóvel?</h4>
-                <p>Fale agora mesmo com o corretor e garanta essa oportunidade antes que ela acabe.</p>
-                <a class="modal-video-cta" href="https://wa.me/5515981793811?text=Ol%C3%A1!%20Vi%20o%20v%C3%ADdeo%20da%20oportunidade%20de%20investimento%20no%20site%20e%20tenho%20interesse." target="_blank" rel="noopener">
-                    <i class="bi bi-whatsapp"></i>Falar com o Corretor
+                <h4>Quer ganhar até R$ 5.000,00?</h4>
+                <p>Indique uma pessoa interessada em comprar ou alugar um imóvel. Se ela fechar negócio, você recebe seu prêmio no PIX.</p>
+                <a class="modal-video-cta" href="https://wa.me/5515981793811?text=Ol%C3%A1!%20Vi%20o%20v%C3%ADdeo%20do%20programa%20Indique%20e%20Ganhe%20e%20quero%20participar." target="_blank" rel="noopener">
+                    <i class="bi bi-whatsapp"></i>Quero Indicar e Ganhar
                 </a>
             </div>
         </div>
