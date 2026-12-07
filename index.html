@@ -145,6 +145,31 @@
         .podcast-cabecalho .section-title { margin: 0; }
         #podcast-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
         #podcast-container > p { grid-column: 1 / -1; }
+        .canal-bloco { margin-top: 40px; }
+        .canal-bloco h4 { color: var(--primary-blue); margin-bottom: 15px; }
+        .canal-aviso { background: var(--white); border: 1px solid #e2e8f0; border-left: 4px solid var(--accent-gold); border-radius: 8px; padding: 14px 18px; margin-bottom: 20px; color: var(--primary-blue); }
+        .btn-aovivo { display: inline-flex; align-items: center; gap: 10px; background: #dc2626; color: #fff; border: 0; border-radius: 30px; padding: 12px 22px; font-weight: bold; font-size: 15px; cursor: pointer; margin-bottom: 20px; }
+        .btn-aovivo:hover { background: #b91c1c; }
+        .ponto-aovivo { width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: pulsar 1.2s infinite; }
+        @keyframes pulsar { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+        .canal-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+        .canal-card { background: var(--white); border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
+        .canal-miniatura { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; background: #000; cursor: pointer; }
+        .canal-miniatura img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .canal-miniatura::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(0,0,0,.65) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 7l9 5-9 5z'/%3E%3C/svg%3E") center / 60% no-repeat; }
+        .canal-card iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
+        .canal-info { padding: 12px 14px; }
+        .canal-info strong { display: block; color: var(--primary-blue); font-size: 14px; line-height: 1.35; }
+        .canal-info small { color: var(--gray-text); }
+        .canal-selo { display: inline-block; background: var(--primary-blue); color: #fff; border-radius: 4px; font-size: 11px; padding: 2px 7px; margin-right: 6px; }
+        .live-overlay { position: fixed; inset: 0; z-index: 100000; background: rgba(0,0,0,.8); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .live-overlay[hidden] { display: none; }
+        .live-caixa { position: relative; background: #fff; border-radius: 12px; width: 100%; max-width: 860px; padding: 18px 18px 16px; border-bottom: 4px solid var(--accent-gold); }
+        .live-fechar { position: absolute; top: 6px; right: 10px; background: none; border: 0; font-size: 32px; line-height: 1; cursor: pointer; color: var(--primary-blue); }
+        .live-selo { display: inline-flex; align-items: center; gap: 8px; background: #dc2626; color: #fff; border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: bold; }
+        .live-caixa h4 { color: var(--primary-blue); margin: 10px 36px 12px 0; }
+        .live-player iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; display: block; background: #000; }
+        .live-link { display: inline-block; margin-top: 12px; color: var(--primary-blue); font-weight: 600; font-size: 14px; }
         .ouvidoria-wrap { max-width: 640px; }
         .comunidade-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
         .form-ouvidoria { background: var(--white); padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
@@ -774,7 +799,13 @@
                 <img src="logo-podcast-quilombo.webp" alt="Logotipo do Podcast Quilombo do Sudoeste - SP" width="160" height="160">
                 <h3 class="section-title">Podcast Quilombo do Sudoeste - SP</h3>
             </div>
+            <div id="canal-aviso" class="canal-aviso" hidden></div>
+            <button type="button" class="btn-aovivo" id="btn-aovivo" hidden><span class="ponto-aovivo"></span> Assistir ao vivo agora</button>
             <div id="podcast-container"><p>Carregando episódios...</p></div>
+            <div class="canal-bloco" id="canal-bloco" hidden>
+                <h4>Transmissões e episódios do canal</h4>
+                <div class="canal-grade" id="canal-grade"></div>
+            </div>
         </section>
 
         <section id="ouvidoria">
@@ -794,6 +825,17 @@
                 </div>
             </div>
         </section>
+    </div>
+
+    <!-- JANELA DE TRANSMISSÃO AO VIVO -->
+    <div class="live-overlay" id="live-overlay" role="dialog" aria-modal="true" aria-labelledby="live-titulo" hidden>
+        <div class="live-caixa">
+            <button type="button" class="live-fechar" id="live-fechar" aria-label="Fechar">&times;</button>
+            <span class="live-selo"><span class="ponto-aovivo"></span> AO VIVO</span>
+            <h4 id="live-titulo"></h4>
+            <div class="live-player" id="live-player"></div>
+            <a class="live-link" id="live-yt" href="#" target="_blank" rel="noopener">Abrir no YouTube</a>
+        </div>
     </div>
 
     <!-- LIGHTBOX para ampliar horários -->
@@ -1360,12 +1402,134 @@
             }
         }
 
+        // ===== Canal do YouTube: janela ao vivo e transmissões anteriores (/api/youtube) =====
+        const CHAVE_LIVE_FECHADA = 'samsLiveFechada';
+        let liveAtual = null;
+
+        function urlEmbed(id, mudo) {
+            return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0' + (mudo ? '&mute=1' : '');
+        }
+
+        function criarIframe(id, titulo, mudo) {
+            const f = document.createElement('iframe');
+            f.src = urlEmbed(id, mudo);
+            f.title = titulo;
+            f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            f.allowFullscreen = true;
+            return f;
+        }
+
+        function abrirJanelaLive() {
+            if (!liveAtual) return;
+            document.getElementById('live-titulo').textContent = liveAtual.titulo;
+            const player = document.getElementById('live-player');
+            player.textContent = '';
+            player.appendChild(criarIframe(liveAtual.id, liveAtual.titulo, true));
+            document.getElementById('live-yt').href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(liveAtual.id);
+            document.getElementById('live-overlay').hidden = false;
+        }
+
+        function fecharJanelaLive() {
+            document.getElementById('live-overlay').hidden = true;
+            document.getElementById('live-player').textContent = '';   // para a reprodução
+            if (liveAtual) { try { sessionStorage.setItem(CHAVE_LIVE_FECHADA, liveAtual.id); } catch (e) {} }
+        }
+
+        function dataBR(iso) {
+            const d = new Date(iso);
+            return isNaN(d) ? '' : d.toLocaleDateString('pt-BR');
+        }
+
+        function dataHoraBR(iso) {
+            const d = new Date(iso);
+            return isNaN(d) ? '' : d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+        }
+
+        function montarArquivo(videos) {
+            const bloco = document.getElementById('canal-bloco');
+            const grade = document.getElementById('canal-grade');
+            grade.textContent = '';
+            if (!videos.length) { bloco.hidden = true; return; }
+            videos.forEach(v => {
+                const card = document.createElement('div');
+                card.className = 'canal-card';
+                const mini = document.createElement('button');
+                mini.type = 'button';
+                mini.className = 'canal-miniatura';
+                mini.setAttribute('aria-label', 'Assistir: ' + v.titulo);
+                const img = document.createElement('img');
+                img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg';
+                img.alt = '';
+                img.loading = 'lazy';
+                mini.appendChild(img);
+                mini.addEventListener('click', () => { card.replaceChild(criarIframe(v.id, v.titulo, false), mini); });
+                const info = document.createElement('div');
+                info.className = 'canal-info';
+                const t = document.createElement('strong');
+                t.textContent = v.titulo;
+                const sub = document.createElement('small');
+                if (v.transmissao) {
+                    const selo = document.createElement('span');
+                    selo.className = 'canal-selo';
+                    selo.textContent = 'Transmissão';
+                    sub.appendChild(selo);
+                }
+                sub.appendChild(document.createTextNode(dataBR(v.data)));
+                info.appendChild(t);
+                info.appendChild(sub);
+                card.appendChild(mini);
+                card.appendChild(info);
+                grade.appendChild(card);
+            });
+            bloco.hidden = false;
+        }
+
+        async function carregarCanalYouTube() {
+            try {
+                const res = await fetch('/api/youtube');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const d = await res.json();
+                if (!d.configurado) return;
+
+                const btn = document.getElementById('btn-aovivo');
+                const aviso = document.getElementById('canal-aviso');
+
+                if (d.aoVivo) {
+                    liveAtual = d.aoVivo;
+                    btn.hidden = false;
+                    let fechada = '';
+                    try { fechada = sessionStorage.getItem(CHAVE_LIVE_FECHADA) || ''; } catch (e) {}
+                    if (fechada !== d.aoVivo.id && document.getElementById('live-overlay').hidden) abrirJanelaLive();
+                } else {
+                    liveAtual = null;
+                    btn.hidden = true;
+                    if (!document.getElementById('live-overlay').hidden) fecharJanelaLive();
+                }
+
+                if (!d.aoVivo && d.proxima && d.proxima.inicio) {
+                    aviso.textContent = 'Próxima transmissão: ' + d.proxima.titulo + ' - ' + dataHoraBR(d.proxima.inicio);
+                    aviso.hidden = false;
+                } else {
+                    aviso.hidden = true;
+                }
+
+                montarArquivo(d.videos || []);
+            } catch (e) { console.error('Canal YouTube:', e); }
+        }
+
+        document.getElementById('btn-aovivo').addEventListener('click', abrirJanelaLive);
+        document.getElementById('live-fechar').addEventListener('click', fecharJanelaLive);
+        document.getElementById('live-overlay').addEventListener('click', e => { if (e.target.id === 'live-overlay') fecharJanelaLive(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('live-overlay').hidden) fecharJanelaLive(); });
+        setInterval(carregarCanalYouTube, 3 * 60 * 1000);
+
         window.onload = () => {
             carregarModuloTransporte();
             carregarModuloAgenda();
             carregarModuloImoveis();
             carregarModuloVagas();
             carregarModuloPodcast();
+            carregarCanalYouTube();
             carregarModuloParceiros();
             carregarMural();
         };
