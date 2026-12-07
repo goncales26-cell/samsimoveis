@@ -2,7 +2,7 @@
 
 Última revisão: 07/12/2026. Este documento descreve o sistema como ele está no código, não como foi planejado.
 
-Legenda de estado: **[main]** já em produção; **[PR #3]** (Fase 2) e **[PR #7]** (YouTube ao vivo) implementados em Pull Request, aguardando teste e aprovação.
+Legenda de estado: **[main]** já em produção; **[PR #7]** (YouTube ao vivo) implementado em Pull Request, aguardando o canal.
 
 ## 1. Visão geral
 
@@ -14,11 +14,11 @@ Legenda de estado: **[main]** já em produção; **[PR #3]** (Fase 2) e **[PR #7
 | Arquitetura | Site estático (HTML com CSS e JavaScript embutidos) + função serverless |
 | Conteúdo | Planilha Google publicada como CSV (7 abas) |
 | Mídia | Cloudinary (cloud `samsimoveis`) e arquivo local `video-oportunidade.mp4` |
-| Formulários | Web3Forms (chave de acesso pública, própria para uso no front-end) |
+| Formulários | Web3Forms (chave de acesso pública). Ouvidoria e "Fale com o corretor" usam a mesma chave; os envios chegam por e-mail ao endereço ligado à chave. No plano gratuito não há painel de consulta |
 | Contador de visitas | [main] Função `/api/visitas` (JSONBin, chave só na Vercel) |
 | Painel do corretor | [main] `visitas.html` com usuário e senha conferidos em `/api/painel` |
 | Canal do YouTube | [PR #7] Função `/api/youtube`: janela ao vivo e transmissões anteriores |
-| Analytics | [PR #3] GA4 opcional, desligado até receber o ID de medição |
+| Analytics | [main] GA4 opcional, desligado até receber o ID de medição |
 
 ## 2. Arquivos do repositório
 
@@ -29,7 +29,7 @@ Legenda de estado: **[main]** já em produção; **[PR #3]** (Fase 2) e **[PR #7
 | `api/visitas.js` | Função do contador público (GET lê, POST incrementa) |
 | `api/painel.js` | Login do painel (POST) e leitura dos dados com token (GET) |
 | `api/youtube.js` | [PR #7] Consulta o canal do YouTube (ao vivo, agendada, vídeos anteriores) |
-| `privacidade.html` | [PR #3] Política de privacidade (minuta LGPD, exige revisão jurídica) |
+| `privacidade.html` | Política de privacidade (minuta LGPD, exige revisão jurídica) |
 | `video-oportunidade.mp4` | Vídeo do popup "Oportunidade" |
 | `logo-podcast-quilombo.webp` | Logotipo do podcast usado no site (480 px, 62 KB) |
 | `logo-quilombo.png` | Logotipo original do podcast (2 MB); não é carregado pelo site |
@@ -75,8 +75,8 @@ Observação: o imóvel 7 ainda não tem descrição real (pendência de conteú
 - **Seção Podcast Quilombo do Sudoeste - SP** (`#podcast`): logotipo, título igual ao do logotipo e os episódios da aba `podcast`. Sem episódios, mostra "Em breve, os primeiros episódios estarão aqui.". O item de menu é "Podcast".
 - **Seção Ouvidoria** (`#ouvidoria`): formulário de sugestões e reclamações (Web3Forms), antes parte da seção "Comunidade".
 - **Janela ao vivo e arquivo do canal** [PR #7]: ver seção 6.
-- **Hero e formulário de contato** [PR #3]: título "Casas, terrenos e chácaras no Jardim Santa Rita", botão de WhatsApp e seção `#contato` com formulário (Web3Forms) com campos Nome, WhatsApp, Interesse, Mensagem e consentimento, mais campo honeypot anti-spam.
-- **Eventos GA4** [PR #3]: `whatsapp_click` (qualquer link `wa.me`) e `generate_lead` (envio do formulário). Só disparam se o GA4 estiver ativo.
+- **Hero e formulário de contato**: título "Casas, terrenos e chácaras no Jardim Santa Rita", botão de WhatsApp e seção `#contato` com formulário (Web3Forms) com campos Nome, WhatsApp, Interesse, Mensagem e consentimento, mais campo honeypot anti-spam.
+- **Eventos GA4**: `whatsapp_click` (qualquer link `wa.me`) e `generate_lead` (envio do formulário). Só disparam se o GA4 estiver ativo.
 
 ## 5. Contador de visitas e painel do corretor
 
@@ -108,7 +108,7 @@ Limitações conhecidas: a leitura seguida de escrita do contador não é atômi
 
 Sem as variáveis, a função responde `configurado: false` e o portal não mostra nada do canal. No portal: janela com player quando há transmissão ao vivo (não reabre na mesma sessão depois de fechada), botão "Assistir ao vivo agora", aviso da próxima transmissão agendada e grade com até 24 vídeos anteriores na seção Podcast. Player em `youtube-nocookie.com`; consulta a cada 3 minutos com a página aberta. A API pode demorar alguns minutos para reconhecer uma transmissão recém-iniciada. A política de privacidade deve citar o YouTube.
 
-## 7. Configuração do GA4 [PR #3]
+## 7. Configuração do GA4
 
 No `<head>` do `index.html`: `window.SAMS_GA4_ID = '';`. Preencha com o ID de medição (formato `G-XXXXXXXXXX`) para ativar. Enquanto vazio, nenhum script do Google é carregado. Antes de ativar, decidir sobre aviso de cookies/consentimento e atualizar `privacidade.html`.
 
@@ -133,7 +133,7 @@ Antes de mesclar uma PR que dependa de variáveis de ambiente, cadastrá-las na 
 
 | Item | Responsável | Estado |
 |---|---|---|
-| Testar a prévia da Fase 2 (hero, formulário de contato com envio real, privacidade, celular) e mesclar a PR #3 | Cliente/TI | Prévia pronta |
+| Fase 2 publicada: conferir o aspecto no celular | Cliente/TI | Formulário testado, e-mail recebido; celular pendente |
 | Canal do YouTube: ID do canal, chave da API, variáveis na Vercel, teste real e mesclar a PR #7 | Professor/TI | Aguardando o canal |
 | Áudio de apresentação do podcast (YouTube ou arquivo direto no site) | Cliente | Aguardando |
 | ID de medição GA4 | Cliente | Aguardando |
@@ -154,6 +154,6 @@ Antes de mesclar uma PR que dependa de variáveis de ambiente, cadastrá-las na 
 | 07/12/2026 | PR #2 publicado: contador seguro (`/api/visitas`); conta JSONBin nova; antiga apagada |
 | 07/12/2026 | PR #5 publicado: painel com usuário e senha conferidos no servidor (`/api/painel`) |
 | 07/12/2026 | PR #6 publicado: seção Podcast Quilombo do Sudoeste - SP com logotipo; Ouvidoria em seção própria |
-| 07/12/2026 | PR #3 aberto: Fase 2 (hero, formulário de contato, GA4 opcional, política de privacidade) |
+| 07/12/2026 | PR #3 publicado: Fase 2 (hero, formulário "Fale com o corretor", GA4 opcional desligado, política de privacidade); envio de teste recebido por e-mail |
 | 07/12/2026 | PR #7 aberto: janela ao vivo e arquivo de transmissões do canal do YouTube |
 | 07/12/2026 | Esta documentação |
