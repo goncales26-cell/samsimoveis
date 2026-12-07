@@ -874,36 +874,23 @@
         // ═══════════════════════════════════════════
         // CONTADOR DE VISITAS — JSONBin.io
         // ═══════════════════════════════════════════
-        const JSONBIN_ID  = '6a277020f5f4af5e29ced8c3';
-        const JSONBIN_KEY = '$2a$10$KogCUyZpjeqLdNIiztgC/ObHuWQFWwXJp9gxs91W2zc5T2qEU2frm';
-        const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_ID}`;
-
+        // O navegador NÃO fala mais com o JSONBin: a chave fica no servidor (api/visitas.js).
         function formatarNumero(n) {
             return Number(n).toLocaleString('pt-BR');
         }
 
+        // Conta no máximo uma visita por sessão do navegador; nas demais cargas apenas lê o total.
         async function registrarVisita() {
+            const el = document.getElementById('contador-publico');
             try {
-                const resGet = await fetch(JSONBIN_URL + '/latest', {
-                    headers: { 'X-Master-Key': JSONBIN_KEY }
-                });
-                const dataGet = await resGet.json();
-                const total   = (dataGet.record.visitas || 0) + 1;
-
-                await fetch(JSONBIN_URL, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Master-Key': JSONBIN_KEY
-                    },
-                    body: JSON.stringify({ visitas: total })
-                });
-
-                const el = document.getElementById('contador-publico');
-                if (el) el.textContent = formatarNumero(total);
-
-            } catch(e) {
-                const el = document.getElementById('contador-publico');
+                let jaContou = false;
+                try { jaContou = !!sessionStorage.getItem('samsVisitaContada'); } catch (e) {}
+                const res = await fetch('/api/visitas', { method: jaContou ? 'GET' : 'POST' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const dados = await res.json();
+                if (!jaContou) { try { sessionStorage.setItem('samsVisitaContada', '1'); } catch (e) {} }
+                if (el) el.textContent = formatarNumero(dados.visitas);
+            } catch (e) {
                 if (el) el.textContent = '–';
                 console.error('Contador:', e);
             }

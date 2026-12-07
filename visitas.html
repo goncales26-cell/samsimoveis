@@ -27,7 +27,7 @@
         .logo-badge { width: 64px; height: 64px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; border: 3px solid var(--gold); }
         .logo-badge span { color: var(--gold); font-size: 28px; font-weight: bold; }
 
-        .painel { display: none; width: 100%; max-width: 700px; padding: 20px; }
+        .painel { display: block; width: 100%; max-width: 700px; padding: 20px; }
         .painel-header { background: var(--primary); border-radius: 12px; padding: 28px 32px; margin-bottom: 24px; border-bottom: 4px solid var(--gold); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
         .painel-header h1 { color: var(--white); font-size: 20px; }
         .painel-header small { color: rgba(255,255,255,0.6); font-size: 13px; display: block; margin-top: 4px; }
@@ -59,16 +59,6 @@
     </style>
 </head>
 <body>
-
-    <!-- LOGIN -->
-    <div class="login-wrap" id="login-wrap">
-        <div class="logo-badge"><span>S</span></div>
-        <h1>SAMS Imóveis</h1>
-        <p>Painel exclusivo do corretor.<br>Digite a senha para acessar.</p>
-        <input type="password" id="senha-input" placeholder="••••••••" onkeydown="if(event.key==='Enter') entrar()">
-        <button onclick="entrar()">Acessar Painel</button>
-        <p class="login-erro" id="login-erro">Senha incorreta. Tente novamente.</p>
-    </div>
 
     <!-- PAINEL -->
     <div class="painel" id="painel">
@@ -109,29 +99,13 @@
         <button class="btn-atualizar" onclick="carregarDados()">Atualizar dados agora</button>
 
         <div class="rodape-painel">
-            <p>Dados armazenados via JSONBin.io · Atualizado em tempo real</p>
+            <p>Dados do contador público do portal</p>
             <a href="/" class="btn-voltar">← Voltar ao portal</a>
         </div>
     </div>
 
     <script>
-        const SENHA_CORRETA = 'sams2026';
-        const JSONBIN_ID    = '6a277020f5f4af5e29ced8c3';
-        const JSONBIN_KEY   = '$2a$10$KogCUyZpjeqLdNIiztgC/ObHuWQFWwXJp9gxs91W2zc5T2qEU2frm';
-        const JSONBIN_URL   = `https://api.jsonbin.io/v3/b/${JSONBIN_ID}`;
-
-        function entrar() {
-            const digitada = document.getElementById('senha-input').value;
-            if (digitada === SENHA_CORRETA) {
-                document.getElementById('login-wrap').style.display = 'none';
-                document.getElementById('painel').style.display     = 'block';
-                carregarDados();
-            } else {
-                document.getElementById('login-erro').style.display = 'block';
-                document.getElementById('senha-input').value = '';
-                document.getElementById('senha-input').focus();
-            }
-        }
+        // Os dados vêm de /api/visitas (a chave do JSONBin fica no servidor).
 
         function sair() {
             window.location.href = '/';
@@ -150,11 +124,10 @@
             });
 
             try {
-                const res  = await fetch(JSONBIN_URL + '/latest', {
-                    headers: { 'X-Master-Key': JSONBIN_KEY }
-                });
+                const res  = await fetch('/api/visitas');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
-                const total = data.record.visitas || 0;
+                const total = data.visitas || 0;
 
                 const inicio   = new Date('2026-06-01');
                 const hoje     = new Date();
@@ -183,6 +156,7 @@
                 console.error('Painel erro:', e);
             }
         }
+        carregarDados();
     </script>
 </body>
 </html>
