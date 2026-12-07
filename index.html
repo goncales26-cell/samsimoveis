@@ -140,6 +140,12 @@
         .box-info-util ul { list-style: none; }
         .box-info-util ul li { margin-bottom: 12px; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; }
 
+        .podcast-cabecalho { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+        .podcast-cabecalho img { width: 160px; height: 160px; border-radius: 50%; flex-shrink: 0; }
+        .podcast-cabecalho .section-title { margin: 0; }
+        #podcast-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        #podcast-container > p { grid-column: 1 / -1; }
+        .ouvidoria-wrap { max-width: 640px; }
         .comunidade-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
         .form-ouvidoria { background: var(--white); padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
         .form-group { margin-bottom: 15px; }
@@ -649,7 +655,8 @@
                 <li><a href="#transporte">Ônibus</a></li>
                 <li><a href="#mural">Mural</a></li>
                 <li><a href="#utilidade">Utilidade</a></li>
-                <li><a href="#comunidade">Comunidade</a></li>
+                <li><a href="#podcast">Podcast</a></li>
+                <li><a href="#ouvidoria">Ouvidoria</a></li>
             </ul>
         </nav>
     </header>
@@ -762,15 +769,19 @@
             </div>
         </section>
 
-        <section id="comunidade">
-            <h3 class="section-title">Voz da Comunidade</h3>
-            <div class="comunidade-grid">
+        <section id="podcast">
+            <div class="podcast-cabecalho">
+                <img src="logo-podcast-quilombo.webp" alt="Logotipo do Podcast Quilombo do Sudoeste - SP" width="160" height="160">
+                <h3 class="section-title">Podcast do Quilombo Sudoeste</h3>
+            </div>
+            <div id="podcast-container"><p>Carregando episódios...</p></div>
+        </section>
+
+        <section id="ouvidoria">
+            <h3 class="section-title">Ouvidoria</h3>
+            <div class="ouvidoria-wrap">
                 <div>
-                    <h4 style="color: var(--primary-blue); margin-bottom: 15px;">Podcast "59 Minutos"</h4>
-                    <div id="podcast-container"><p>Carregando episódios...</p></div>
-                </div>
-                <div>
-                    <h4 style="color: var(--primary-blue); margin-bottom: 15px;">Ouvidoria - Sugestões e Reclamações</h4>
+                    <h4 style="color: var(--primary-blue); margin-bottom: 15px;">Sugestões e Reclamações</h4>
                     <form class="form-ouvidoria" action="https://api.web3forms.com/submit" method="POST">
                         <input type="hidden" name="access_key" value="4bd45cd8-c87a-46ca-8c99-941134c23eab">
                         <input type="hidden" name="subject" value="Nova Demanda na Ouvidoria - SAMS Imoveis">
@@ -1065,13 +1076,13 @@
                 container.innerHTML = '';
                 // Só exibe episódios com link e convidado preenchidos
                 const episodios = lista.filter(ep => (ep.youtube_url || '').trim() !== '' && (ep.entrevistado || '').trim() !== '');
-                if (episodios.length === 0) { container.innerHTML = '<p style="color:var(--gray-text);">Nenhum episódio disponível.</p>'; return; }
+                if (episodios.length === 0) { container.innerHTML = '<p style="color:var(--gray-text);">Em breve, os primeiros episódios estarão aqui.</p>'; return; }
                 episodios.forEach(ep => {
                     let url = ep.youtube_url || '';
                     if (url.includes('watch?v=')) url = url.replace('watch?v=','embed/');
                     else if (url.includes('youtu.be/')) url = url.replace('youtu.be/','youtube.com/embed/');
                     const pauta = ep.tema || ep.tena || '';
-                    container.innerHTML += `<div style="background:var(--white);border-radius:8px;overflow:hidden;margin-bottom:25px;border:1px solid #e2e8f0;"><iframe width="100%" height="200" src="${url}" title="Podcast 59 Minutos - ${ep.entrevistado}" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe><div style="padding:15px;"><span style="color:var(--accent-gold);font-size:12px;font-weight:bold;text-transform:uppercase;">${ep.episodio}</span><h4 style="color:var(--primary-blue);margin:5px 0 10px 0;font-size:16px;">Convidado: ${ep.entrevistado}</h4><p style="font-size:13px;color:var(--gray-text);"><strong>Pauta:</strong> ${pauta||'Não informada'}</p></div></div>`;
+                    container.innerHTML += `<div style="background:var(--white);border-radius:8px;overflow:hidden;margin-bottom:25px;border:1px solid #e2e8f0;"><iframe width="100%" height="200" src="${url}" title="Podcast do Quilombo Sudoeste - ${ep.entrevistado}" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe><div style="padding:15px;"><span style="color:var(--accent-gold);font-size:12px;font-weight:bold;text-transform:uppercase;">${ep.episodio}</span><h4 style="color:var(--primary-blue);margin:5px 0 10px 0;font-size:16px;">Convidado: ${ep.entrevistado}</h4><p style="font-size:13px;color:var(--gray-text);"><strong>Pauta:</strong> ${pauta||'Não informada'}</p></div></div>`;
                 });
             } catch(e) { console.error(e); }
         }
