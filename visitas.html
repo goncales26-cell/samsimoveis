@@ -64,10 +64,12 @@
     <div class="login-wrap" id="login-wrap">
         <div class="logo-badge"><span>S</span></div>
         <h1>SAMS Imóveis</h1>
-        <p>Painel exclusivo do corretor.<br>Digite a senha para acessar.</p>
-        <input type="password" id="senha-input" placeholder="••••••••" onkeydown="if(event.key==='Enter') entrar()">
-        <button onclick="entrar()">Acessar Painel</button>
-        <p class="login-erro" id="login-erro">Senha incorreta. Tente novamente.</p>
+        <p>Painel exclusivo do corretor.<br>Digite usuário e senha para acessar.</p>
+        <input type="text" id="usuario-input" placeholder="Usuário" autocomplete="username" onkeydown="if(event.key==='Enter') document.getElementById('senha-input').focus()">
+        <input type="password" id="senha-input" placeholder="Senha" autocomplete="current-password" onkeydown="if(event.key==='Enter') entrar()">
+        <button onclick="entrar()" id="btn-entrar">Acessar Painel</button>
+        <p class="login-erro" id="login-erro">Usuário ou senha incorretos. Tente novamente.</p>
+        <a href="/" class="btn-voltar" style="display:inline-block;margin-top:14px;color:var(--primary);font-size:13px;text-decoration:none;">&larr; Voltar ao portal</a>
     </div>
 
     <!-- PAINEL -->
@@ -109,32 +111,63 @@
         <button class="btn-atualizar" onclick="carregarDados()">Atualizar dados agora</button>
 
         <div class="rodape-painel">
-            <p>Dados armazenados via JSONBin.io · Atualizado em tempo real</p>
+            <p>Dados do contador de visitas do portal</p>
             <a href="/" class="btn-voltar">← Voltar ao portal</a>
         </div>
     </div>
 
     <script>
-        const SENHA_CORRETA = 'sams2026';
-        const JSONBIN_ID    = '6a277020f5f4af5e29ced8c3';
-        const JSONBIN_KEY   = '$2a$10$KogCUyZpjeqLdNIiztgC/ObHuWQFWwXJp9gxs91W2zc5T2qEU2frm';
-        const JSONBIN_URL   = `https://api.jsonbin.io/v3/b/${JSONBIN_ID}`;
+        // Usuário e senha são conferidos no servidor (/api/painel); nada de segredo fica neste arquivo.
+        const CHAVE_TOKEN = 'samsPainelToken';
 
-        function entrar() {
-            const digitada = document.getElementById('senha-input').value;
-            if (digitada === SENHA_CORRETA) {
-                document.getElementById('login-wrap').style.display = 'none';
-                document.getElementById('painel').style.display     = 'block';
-                carregarDados();
-            } else {
-                document.getElementById('login-erro').style.display = 'block';
+        function lerToken() { try { return sessionStorage.getItem(CHAVE_TOKEN) || ''; } catch (e) { return ''; } }
+        function guardarToken(t) { try { if (t) sessionStorage.setItem(CHAVE_TOKEN, t); else sessionStorage.removeItem(CHAVE_TOKEN); } catch (e) {} }
+
+        function mostrarLogin() {
+            document.getElementById('painel').style.display = 'none';
+            document.getElementById('login-wrap').style.display = 'block';
+        }
+
+        function mostrarPainel() {
+            document.getElementById('login-wrap').style.display = 'none';
+            document.getElementById('painel').style.display = 'block';
+            carregarDados();
+        }
+
+        async function entrar() {
+            const usuario = document.getElementById('usuario-input').value;
+            const senha = document.getElementById('senha-input').value;
+            const btn = document.getElementById('btn-entrar');
+            const erro = document.getElementById('login-erro');
+            erro.style.display = 'none';
+            btn.disabled = true;
+            try {
+                const res = await fetch('/api/painel', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ usuario: usuario, senha: senha })
+                });
+                if (res.status === 401) throw new Error('credenciais');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const dados = await res.json();
+                guardarToken(dados.token);
+                document.getElementById('senha-input').value = '';
+                mostrarPainel();
+            } catch (e) {
+                erro.textContent = e.message === 'credenciais'
+                    ? 'Usuário ou senha incorretos. Tente novamente.'
+                    : 'Não foi possível entrar agora. Tente novamente em instantes.';
+                erro.style.display = 'block';
                 document.getElementById('senha-input').value = '';
                 document.getElementById('senha-input').focus();
+            } finally {
+                btn.disabled = false;
             }
         }
 
         function sair() {
-            window.location.href = '/';
+            guardarToken('');
+            mostrarLogin();
         }
 
         function formatarNumero(n) {
@@ -150,11 +183,11 @@
             });
 
             try {
-                const res  = await fetch(JSONBIN_URL + '/latest', {
-                    headers: { 'X-Master-Key': JSONBIN_KEY }
-                });
+                const res  = await fetch('/api/painel', { headers: { 'Authorization': 'Bearer ' + lerToken() } });
+                if (res.status === 401) { guardarToken(''); mostrarLogin(); return; }
+                if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
-                const total = data.record.visitas || 0;
+                const total = data.visitas || 0;
 
                 const inicio   = new Date('2026-06-01');
                 const hoje     = new Date();
@@ -183,6 +216,7 @@
                 console.error('Painel erro:', e);
             }
         }
+        if (lerToken()) mostrarPainel(); else mostrarLogin();
     </script>
 </body>
 </html>
