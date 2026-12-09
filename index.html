@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
     <meta name="format-detection" content="telephone=no">
     
-    <title>SAMS Imóveis | Portal Jardim Santa Rita</title>
-    <meta name="description" content="SAMS Imóveis - Compra e Venda de Imóveis por Lourival Sampaio. Encontre as melhores oportunidades no Jardim Santa Rita de Cássia, Capivari/SP.">
+    <title>SAMS Imóveis | Imóveis no Jardim Santa Rita, Capivari/SP</title>
+    <meta name="description" content="SAMS Imóveis - casas, terrenos e chácaras no Jardim Santa Rita de Cássia, em Capivari/SP. Atendimento direto com o corretor Lourival Sampaio (CRECI 280761-F).">
     
-    <meta property="og:title" content="SAMS Imóveis | Portal Jardim Santa Rita">
-    <meta property="og:description" content="Confira nossas oportunidades de investimento em compra e venda de imóveis no Jardim Santa Rita.">
+    <meta property="og:title" content="SAMS Imóveis | Imóveis no Jardim Santa Rita, Capivari/SP">
+    <meta property="og:description" content="Casas, terrenos e chácaras no Jardim Santa Rita, em Capivari/SP. Fale direto com o corretor Lourival Sampaio.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.lourivalsamsimoveis.com.br/">
     <meta property="og:image" content="https://www.lourivalsamsimoveis.com.br/sams-imoveis.png">
@@ -19,8 +19,8 @@
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="SAMS Imóveis">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="SAMS Imóveis | Portal Jardim Santa Rita">
-    <meta name="twitter:description" content="Confira nossas oportunidades de investimento em compra e venda de imóveis no Jardim Santa Rita.">
+    <meta name="twitter:title" content="SAMS Imóveis | Imóveis no Jardim Santa Rita, Capivari/SP">
+    <meta name="twitter:description" content="Casas, terrenos e chácaras no Jardim Santa Rita, em Capivari/SP. Fale direto com o corretor Lourival Sampaio.">
     <meta name="twitter:image" content="https://www.lourivalsamsimoveis.com.br/sams-imoveis.png">
     <link rel="canonical" href="https://www.lourivalsamsimoveis.com.br/">
 
@@ -82,6 +82,24 @@
         .hero h2 { font-size: 36px; color: var(--accent-gold); margin-bottom: 10px; }
         .hero p { font-size: 18px; max-width: 800px; margin: 0 auto 15px auto; }
         .badge-creci { display: inline-block; background: rgba(255,255,255,0.1); padding: 5px 15px; border-radius: 20px; font-size: 14px; border: 1px solid var(--accent-gold); }
+
+        /* ===== FASE 2: hero, formulário de contato, rodapé ===== */
+        .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 22px 0 22px; }
+        .btn-hero { display: inline-flex; align-items: center; gap: 8px; background: var(--success-green); color: var(--white); text-decoration: none; padding: 14px 26px; border-radius: 8px; font-weight: bold; font-size: 17px; transition: background 0.3s; }
+        .btn-hero:hover { background: #128c7e; }
+        .btn-hero-sec { display: inline-flex; align-items: center; background: transparent; color: var(--white); text-decoration: none; padding: 13px 24px; border-radius: 8px; font-weight: 600; font-size: 16px; border: 2px solid var(--accent-gold); transition: background 0.3s; }
+        .btn-hero-sec:hover { background: rgba(255,255,255,0.1); }
+        .lead-box { background: var(--white); border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); padding: 30px; max-width: 760px; margin: 0 auto; }
+        .lead-box > p { color: var(--gray-text); margin-bottom: 20px; }
+        .lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .lead-box .form-group select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: var(--white); }
+        .lead-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--gray-text); margin: 5px 0 18px; }
+        .lead-consent input { margin-top: 3px; }
+        .lead-consent a { color: var(--primary-blue); text-decoration: underline; }
+        .lead-msg { margin-top: 14px; padding: 12px; border-radius: 6px; font-size: 14px; display: none; }
+        .lead-msg.ok { display: block; background: #dcfce7; color: #166534; }
+        .lead-msg.erro { display: block; background: #fee2e2; color: #991b1b; }
+        @media (max-width: 640px) { .lead-grid { grid-template-columns: 1fr; } .lead-box { padding: 20px; } .btn-hero, .btn-hero-sec { width: 100%; justify-content: center; } }
 
         .container { max-width: 1200px; margin: 50px auto; padding: 0 20px; }
         .section-title { font-size: 28px; color: var(--primary-blue); margin-bottom: 30px; border-left: 6px solid var(--accent-gold); padding-left: 15px; text-transform: uppercase; }
@@ -665,6 +683,10 @@
         }
         .modal-video-cta i { margin-right: 6px; }
     </style>
+    <script>
+        // Google Analytics 4: preencha o ID de medição (ex.: 'G-XXXXXXXXXX') para ativar. Vazio = desativado.
+        window.SAMS_GA4_ID = '';
+    </script>
 </head>
 <body>
 
@@ -687,9 +709,13 @@
     </header>
 
     <section class="hero" id="inicio">
-        <h2>Lourival Sampaio</h2>
-        <p>Compra e Venda de Imóveis</p>
-        <span class="badge-creci">CRECI 280761-F</span>
+        <h2>Casas, terrenos e chácaras no Jardim Santa Rita</h2>
+        <p>Atendimento direto com o corretor Lourival Sampaio, em Capivari/SP</p>
+        <div class="hero-cta">
+            <a class="btn-hero" href="https://wa.me/5515981793811?text=Olá+Lourival!+Vim+pelo+portal+e+gostaria+de+atendimento." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Falar com o Lourival no WhatsApp</a>
+            <a class="btn-hero-sec" href="#oportunidades">Ver imóveis</a>
+        </div>
+        <span class="badge-creci">Lourival Sampaio · CRECI 280761-F</span>
     </section>
 
     <div class="container">
@@ -714,6 +740,35 @@
                     <div class="skeleton-card"><div class="skeleton-video"></div><div class="skeleton-body"><div class="skeleton-line title"></div><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line price"></div><div class="skeleton-line btn"></div></div></div>
                     <div class="skeleton-card"><div class="skeleton-video"></div><div class="skeleton-body"><div class="skeleton-line title"></div><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line price"></div><div class="skeleton-line btn"></div></div></div>
                 </div>
+            </div>
+        </section>
+
+        <section id="contato" style="margin-bottom: 60px;">
+            <h3 class="section-title">Fale com o corretor</h3>
+            <div class="lead-box">
+                <p>Conte o que você procura e o Lourival entra em contato pelo WhatsApp.</p>
+                <form id="form-lead" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="4bd45cd8-c87a-46ca-8c99-941134c23eab">
+                    <input type="hidden" name="subject" value="Novo contato de interessado - SAMS Imoveis">
+                    <input type="hidden" name="from_name" value="Portal SAMS Imoveis">
+                    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+                    <div class="lead-grid">
+                        <div class="form-group"><label for="lead-nome">Seu nome</label><input type="text" id="lead-nome" name="Nome" required autocomplete="name" placeholder="Digite seu nome"></div>
+                        <div class="form-group"><label for="lead-whats">Seu WhatsApp</label><input type="tel" id="lead-whats" name="WhatsApp" required inputmode="tel" autocomplete="tel" placeholder="(15) 99999-9999"></div>
+                    </div>
+                    <div class="form-group"><label for="lead-interesse">Eu quero</label>
+                        <select id="lead-interesse" name="Interesse" required>
+                            <option value="">Selecione</option>
+                            <option>Comprar um imóvel</option>
+                            <option>Alugar um imóvel</option>
+                            <option>Vender ou anunciar meu imóvel</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label for="lead-mensagem">Mensagem (opcional)</label><textarea id="lead-mensagem" name="Mensagem" rows="3" placeholder="Ex.: tipo de imóvel, faixa de valor, região"></textarea></div>
+                    <label class="lead-consent"><input type="checkbox" name="Consentimento" value="Aceito" required><span>Concordo em ser contatado pelo SAMS Imóveis e com o tratamento dos meus dados conforme a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+                    <button type="submit" class="btn-enviar">Quero ser atendido</button>
+                    <div id="lead-msg" class="lead-msg" role="status" aria-live="polite"></div>
+                </form>
             </div>
         </section>
 
@@ -855,6 +910,7 @@
 
     <footer>
         <p>&copy; 2026 SAMS Imóveis - Jardim Santa Rita de Cássia, Capivari/SP</p>
+        <p style="font-size: 12px; margin-top: 6px;"><a href="/privacidade.html" style="color: var(--accent-gold);">Política de Privacidade</a></p>
         <p style="font-size: 11px; color: var(--accent-gold); margin-top: 5px;">Desenvolvido por 65.611.420 FLAVIO GONCALES - Soluções em TI</p>
         <div style="margin-top: 16px;">
             <a href="/visitas.html" 
@@ -1540,8 +1596,8 @@
             <span class="modal-video-selo-topo">Indique e Ganhe</span>
             <button class="modal-video-fechar" type="button" onclick="fecharModalVideoOportunidade()" aria-label="Fechar">&times;</button>
             <div class="modal-video-player-wrap">
-                <video id="videoOportunidade" playsinline controls preload="none" poster="">
-                    <source src="video-oportunidade.mp4" type="video/mp4">
+                <video id="videoOportunidade" playsinline controls preload="metadata">
+                    <source src="video-oportunidade.mp4#t=0.5" type="video/mp4">
                     Seu navegador não suporta vídeo.
                 </video>
             </div>
@@ -1604,6 +1660,57 @@
             if (jaExibido()) return;
             window.addEventListener('scroll', aoRolar, { passive: true });
             document.addEventListener('mouseout', aoSair);
+        })();
+    </script>
+    <script>
+        // ===== Medição (GA4) e formulário de contato =====
+        (function () {
+            var id = (window.SAMS_GA4_ID || '').trim();
+            window.dataLayer = window.dataLayer || [];
+            window.sams_evento = function () {};
+            if (/^G-[A-Z0-9]{6,}$/.test(id)) {
+                var s = document.createElement('script');
+                s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+                document.head.appendChild(s);
+                window.gtag = function () { window.dataLayer.push(arguments); };
+                window.gtag('js', new Date());
+                window.gtag('config', id);
+                window.sams_evento = function (nome, params) { window.gtag('event', nome, params || {}); };
+            }
+            // Cliques em qualquer link de WhatsApp (inclui os cards criados dinamicamente)
+            document.addEventListener('click', function (e) {
+                var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+                if (!a) return;
+                window.sams_evento('whatsapp_click', { link_text: (a.textContent || '').trim().slice(0, 60), pagina: location.pathname });
+            });
+        })();
+
+        (function () {
+            var form = document.getElementById('form-lead');
+            if (!form) return;
+            var msg = document.getElementById('lead-msg');
+            var botao = form.querySelector('button[type="submit"]');
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                msg.className = 'lead-msg'; msg.textContent = '';
+                var textoBotao = botao.textContent;
+                botao.disabled = true; botao.textContent = 'Enviando...';
+                try {
+                    var resp = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) });
+                    var dados = await resp.json();
+                    if (!resp.ok || !dados.success) throw new Error(dados.message || 'falha no envio');
+                    form.reset();
+                    msg.className = 'lead-msg ok';
+                    msg.textContent = 'Recebemos seu contato! O Lourival entrará em contato pelo WhatsApp.';
+                    window.sams_evento('generate_lead', { origem: 'formulario_contato' });
+                } catch (err) {
+                    console.error('Formulário:', err);
+                    msg.className = 'lead-msg erro';
+                    msg.textContent = 'Não foi possível enviar agora. Tente novamente ou fale direto no WhatsApp.';
+                } finally {
+                    botao.disabled = false; botao.textContent = textoBotao;
+                }
+            });
         })();
     </script>
 </body>
